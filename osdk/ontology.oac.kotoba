@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3822
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hazwastetreatmentdisposal.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3822")
+  (:iri-base "https://itonami.cloud/ns/hazwaste-treatment-disposal#")
+
+  (class :hazwaste-treatment-disposal/WasteShipmentManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:hazwaste-treatment-disposal/DomainGovernedArtifact])
+    (:primary-key :hazwaste-treatment-disposal/manifestId)
+    (:required [:hazwaste-treatment-disposal/manifestId :hazwaste-treatment-disposal/wasteCode :hazwaste-treatment-disposal/generatorName :hazwaste-treatment-disposal/generatorEpaId :hazwaste-treatment-disposal/shipmentWeightKg :hazwaste-treatment-disposal/manifestStatus :hazwaste-treatment-disposal/crossBorderFlag])
+    (:invariant "For every WasteShipmentManifest with manifestStatus in {received, treatment-complete, disposed}, there must exist a contiguous sequence of C")
+    (:meaning "Enforces that every WasteShipmentManifest has a complete, unbroken sequence of ChainOfCustodyRecords from generator to final disposal, with"))
+
+  (class :hazwaste-treatment-disposal/TreatmentFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:hazwaste-treatment-disposal/DomainGovernedArtifact])
+    (:primary-key :hazwaste-treatment-disposal/facilityId)
+    (:required [:hazwaste-treatment-disposal/facilityId :hazwaste-treatment-disposal/facilityName :hazwaste-treatment-disposal/permitNumber :hazwaste-treatment-disposal/permitExpiryDate :hazwaste-treatment-disposal/dailyCapacityTons :hazwaste-treatment-disposal/currentUtilizationPct :hazwaste-treatment-disposal/isPermitActive :hazwaste-treatment-disposal/custodyRecordId])
+    (:invariant "For every ChainOfCustodyRecord where receivingPartyRole equals treatment-facility, the linked TreatmentFacility must have isPermitActive equ")
+    (:meaning "Ensures that no TreatmentMethod is applied to a WasteShipmentManifest unless that method is authorized under the receiving TreatmentFacility"))
+
+  (class :hazwaste-treatment-disposal/TreatmentMethod
+    (:extends [:kotoba/Resource])
+    (:implements [:hazwaste-treatment-disposal/DomainGovernedArtifact])
+    (:primary-key :hazwaste-treatment-disposal/methodId)
+    (:required [:hazwaste-treatment-disposal/methodId :hazwaste-treatment-disposal/methodCode :hazwaste-treatment-disposal/methodDescription :hazwaste-treatment-disposal/applicableWasteCodes :hazwaste-treatment-disposal/residualHazardLevel :hazwaste-treatment-disposal/isAuthorized :hazwaste-treatment-disposal/facilityId])
+    (:invariant "For every WasteShipmentManifest where crossBorderFlag equals true, there must exist a linked TransboundaryMovement with consentStatus equal")
+    (:meaning "Guarantees that no cross-border shipment proceeds to treatment or disposal without explicit consent from the destination country under the B"))
+
+  (class :hazwaste-treatment-disposal/ChainOfCustodyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hazwaste-treatment-disposal/DomainGovernedArtifact])
+    (:primary-key :hazwaste-treatment-disposal/custodyRecordId)
+    (:required [:hazwaste-treatment-disposal/custodyRecordId :hazwaste-treatment-disposal/manifestId :hazwaste-treatment-disposal/transferTimestamp :hazwaste-treatment-disposal/receivingPartyId :hazwaste-treatment-disposal/receivingPartyRole :hazwaste-treatment-disposal/verificationStatus :hazwaste-treatment-disposal/signatureHash])
+    (:invariant "For every WasteShipmentManifest whose updatedAt is later than its createdAt, there must exist at least one GovernorCheckResult linked to tha")
+    (:meaning "Requires that every state transition on a WasteShipmentManifest is preceded by a passing GovernorCheckResult, ensuring no manifest advances"))
+
+  (class :hazwaste-treatment-disposal/TransboundaryMovement
+    (:extends [:kotoba/Resource])
+    (:implements [:hazwaste-treatment-disposal/DomainGovernedArtifact])
+    (:primary-key :hazwaste-treatment-disposal/movementId)
+    (:required [:hazwaste-treatment-disposal/movementId :hazwaste-treatment-disposal/manifestId :hazwaste-treatment-disposal/originCountryCode :hazwaste-treatment-disposal/destinationCountryCode :hazwaste-treatment-disposal/baselNotificationNumber :hazwaste-treatment-disposal/consentStatus :hazwaste-treatment-disposal/consentTimestamp])
+    (:invariant "For every TreatmentFacility, currentUtilizationPct must be less than or equal to 100.0, and no new ChainOfCustodyRecord may be created for t")
+    (:meaning "Prevents overloading a TreatmentFacility beyond its permitted daily processing capacity by checking utilization before accepting new manifes"))
+
+  (class :hazwaste-treatment-disposal/GovernorCheckResult
+    (:extends [:kotoba/Resource])
+    (:implements [:hazwaste-treatment-disposal/DomainGovernedArtifact])
+    (:primary-key :hazwaste-treatment-disposal/checkResultId)
+    (:required [:hazwaste-treatment-disposal/checkResultId :hazwaste-treatment-disposal/manifestId :hazwaste-treatment-disposal/checkType :hazwaste-treatment-disposal/passed :hazwaste-treatment-disposal/violatedRules :hazwaste-treatment-disposal/evaluationTimestamp :hazwaste-treatment-disposal/severity])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The outcome of an automated policy-governor evaluation against a manifest or custody event, recording pass/fail status and any violated policy rules."))
+
+  (relation :hazwaste-treatment-disposal/manifestHasCustodyRecords
+    (:from :hazwaste-treatment-disposal/WasteShipmentManifest)
+    (:to :hazwaste-treatment-disposal/ChainOfCustodyRecord)
+    (:foreign-key :hazwaste-treatment-disposal/manifestId))
+
+  (relation :hazwaste-treatment-disposal/custodyRecordAtFacility
+    (:from :hazwaste-treatment-disposal/ChainOfCustodyRecord)
+    (:to :hazwaste-treatment-disposal/TreatmentFacility)
+    (:foreign-key :hazwaste-treatment-disposal/custodyRecordId))
+
+  (relation :hazwaste-treatment-disposal/facilityAuthorizesMethods
+    (:from :hazwaste-treatment-disposal/TreatmentFacility)
+    (:to :hazwaste-treatment-disposal/TreatmentMethod)
+    (:foreign-key :hazwaste-treatment-disposal/facilityId))
+
+  (relation :hazwaste-treatment-disposal/manifestTriggersMovement
+    (:from :hazwaste-treatment-disposal/WasteShipmentManifest)
+    (:to :hazwaste-treatment-disposal/TransboundaryMovement)
+    (:foreign-key :hazwaste-treatment-disposal/manifestId))
+
+  (relation :hazwaste-treatment-disposal/manifestEvaluatedByGovernor
+    (:from :hazwaste-treatment-disposal/WasteShipmentManifest)
+    (:to :hazwaste-treatment-disposal/GovernorCheckResult)
+    (:foreign-key :hazwaste-treatment-disposal/manifestId))
+
+  (action :hazwaste-treatment-disposal/commit-manifest-receipt
+    (:target :hazwaste-treatment-disposal/WasteShipmentManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records that a hazardous-waste shipment has been received at a treatment facility, gated by chain-of-custody completeness and permit-scope validation."))
+
+  (action :hazwaste-treatment-disposal/authorize-treatment-method
+    (:target :hazwaste-treatment-disposal/TreatmentMethod)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds or renews authorization for a specific treatment method under a facility's operating permit, validating waste-code compatibility."))
+
+  (action :hazwaste-treatment-disposal/submit-basel-notification
+    (:target :hazwaste-treatment-disposal/TransboundaryMovement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a Basel Convention notification for a cross-border hazardous-waste shipment and routes it to the relevant national authority."))
+
+  (action :hazwaste-treatment-disposal/flag-custody-dispute
+    (:target :hazwaste-treatment-disposal/ChainOfCustodyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a custody-transfer record as disputed, triggering an investigation workflow and freezing further manifest progression."))
+
+  (action :hazwaste-treatment-disposal/renew-facility-permit
+    (:target :hazwaste-treatment-disposal/TreatmentFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates the permit-renewal process for a treatment facility, checking inspection history and compliance status before submission."))
+
+  (action :hazwaste-treatment-disposal/escalate-governor-violation
+    (:target :hazwaste-treatment-disposal/GovernorCheckResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a failed governor check to human review, pausing automated manifest processing until a qualified operator resolves the violation."))
+
+)
