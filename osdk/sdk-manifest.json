@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-382-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3822",
+  "ontologySha256": "4617f826503e9a3fcafb97fbca68fef0cb317750e9bc655cf693379a4e7b6499",
+  "ontologyMetadataSha256": "03d45818f1a978ea485381c13dc25ba5b616e8d07287241de82a6f97ca2364f3",
+  "sdkTreeSha256": "65113be7159985f61a72784d9f19d8b0c02a43990bfbf103779c8424b3d1bb61",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ea668df27f3c26d13c67d317ec1cec505132aeaaedb4d72e38aa13621972adfe"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "022800f31017c88b001e3dd38bee32a64cb330a39b92cd59f11bcf8afb943fef"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "20adeee3c93bb0d4ead8dfd306d26cf147b039f75b9e2b3d0a21951f009bbfe5"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeTreatmentMethod.ts",
+      "sha256": "c9c2724adb5e2c115311bb190ed374162acc5c4da010620063cf0bb1623860a0"
+    },
+    {
+      "path": "sdk/ontology/actions/commitManifestReceipt.ts",
+      "sha256": "9626c836ac60ca88feca09a911610bd648f50db8a1f9d13900d1e1f01cf46696"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateGovernorViolation.ts",
+      "sha256": "8c20baa056b25c98e2b54cbbf9f43954ee299365ffee6f7bf198c1637a733df0"
+    },
+    {
+      "path": "sdk/ontology/actions/flagCustodyDispute.ts",
+      "sha256": "d5896958dfe88222329972935e8fdfde13faed727329a339aa18059c9ad13da4"
+    },
+    {
+      "path": "sdk/ontology/actions/renewFacilityPermit.ts",
+      "sha256": "5425f6c58a5ee1044230a4061ffd74099cab03027553330b67ac7f51991c154c"
+    },
+    {
+      "path": "sdk/ontology/actions/submitBaselNotification.ts",
+      "sha256": "4c48181191de0304914281d433688054f21d86c3fc66ba69693eb047ac8a09e0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3899d46cf86ebd37a446604775ecd018bed7c98f026063853c2ec81634c97f21"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "742057a3aa63ea597560e0ca4a7cba82ca225731e2fe4f20ae20d5bbd142dc91"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainOfCustodyRecord.ts",
+      "sha256": "0e5972d109f473b2afed4c29d80ca24488099a7afce867b528afb65018d08dc4"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorCheckResult.ts",
+      "sha256": "a6f837f8bee392236e1b1d457fe430dd7ba303778a6cb3fbe33288ce7260c0f9"
+    },
+    {
+      "path": "sdk/ontology/objects/TransboundaryMovement.ts",
+      "sha256": "7845d2a87bc539f0014924e976f9d267f407a6d7eed1292fce760b137025985a"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentFacility.ts",
+      "sha256": "5c4e68a63a80c96025e4ae129228574bd9acd49d9053b52df5fee88fa158cd6e"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentMethod.ts",
+      "sha256": "f5ee91a64e2a2b3b71787ce36816f3695c27f5e06c5d60366f05be1e61809b73"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteShipmentManifest.ts",
+      "sha256": "e01d7331445f733ff10a6f632aa38c1c594ce2441d3566a95d3ba4eaf9ac9077"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
