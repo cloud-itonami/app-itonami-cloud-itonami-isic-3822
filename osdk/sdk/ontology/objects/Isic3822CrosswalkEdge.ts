@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasteShipmentManifest } from './WasteShipmentManifest.js';
-import type { TreatmentFacility } from './TreatmentFacility.js';
+import type { Isic3822ConceptNode } from './Isic3822ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ChainOfCustodyRecord {
+export namespace Isic3822CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'custodyRecordId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manifestId'
-    | 'receivingPartyId'
-    | 'receivingPartyRole'
-    | 'signatureHash'
-    | 'transferTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationStatus';
+    | 'validationDigest';
 
   export interface Links {
-    readonly facilities: TreatmentFacility.ObjectSet;
-    readonly manifest: $SingleLinkAccessor<WasteShipmentManifest>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3822ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,9 +58,9 @@ export namespace ChainOfCustodyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CustodyRecordId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly custodyRecordId: $PropType['string'];
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,33 +82,33 @@ export namespace ChainOfCustodyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'MappingRelation'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivingPartyId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receivingPartyId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivingPartyRole'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly receivingPartyRole: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignatureHash'
+     *   display name: 'TargetConceptCode'
      */
-    readonly signatureHash: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferTimestamp'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly transferTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,44 +121,38 @@ export namespace ChainOfCustodyRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationStatus'
-     */
-    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ChainOfCustodyRecord, ChainOfCustodyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3822CrosswalkEdge, Isic3822CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChainOfCustodyRecord.Props = keyof ChainOfCustodyRecord.Props,
-  > = $Osdk.Instance<ChainOfCustodyRecord, OPTIONS, K>;
+    K extends keyof Isic3822CrosswalkEdge.Props = keyof Isic3822CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3822CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChainOfCustodyRecord.Props = keyof ChainOfCustodyRecord.Props,
+    K extends keyof Isic3822CrosswalkEdge.Props = keyof Isic3822CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ChainOfCustodyRecord extends $ObjectTypeDefinition {
+export interface Isic3822CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ChainOfCustodyRecord';
-  primaryKeyApiName: 'custodyRecordId';
+  apiName: 'Isic3822CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ChainOfCustodyRecord.ObjectSet;
-    props: ChainOfCustodyRecord.Props;
-    linksType: ChainOfCustodyRecord.Links;
-    strictProps: ChainOfCustodyRecord.StrictProps;
-    requiredProps: 'custodyRecordId';
-    apiName: 'ChainOfCustodyRecord';
-    description: 'An individual custody-transfer event linking a manifest to a specific facility or transporter, recording the handoff timestamp, responsible party, and verification status.';
-    displayName: 'Chain-of-Custody Record';
+    objectSet: Isic3822CrosswalkEdge.ObjectSet;
+    props: Isic3822CrosswalkEdge.Props;
+    linksType: Isic3822CrosswalkEdge.Links;
+    strictProps: Isic3822CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3822CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3822 concepts to external registries.';
+    displayName: 'ISIC-3822 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface ChainOfCustodyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      facilities: $ObjectMetadata.Link<TreatmentFacility, true>;
-      manifest: $ObjectMetadata.Link<WasteShipmentManifest, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic3822ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'custodyRecordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +193,9 @@ export interface ChainOfCustodyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CustodyRecordId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      custodyRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,33 +217,33 @@ export interface ChainOfCustodyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'MappingRelation'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivingPartyId'
+       *   display name: 'OntologyVerificationState'
        */
-      receivingPartyId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivingPartyRole'
+       *   display name: 'RepositoryAnchorId'
        */
-      receivingPartyRole: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignatureHash'
+       *   display name: 'TargetConceptCode'
        */
-      signatureHash: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferTimestamp'
+       *   display name: 'TargetSchemeCode'
        */
-      transferTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,28 +256,22 @@ export interface ChainOfCustodyRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationStatus'
-       */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ChainOfCustodyRecord';
+    rid: 'ri.Isic3822CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'custodyRecordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ChainOfCustodyRecord = {
+export const Isic3822CrosswalkEdge = {
   type: 'object',
-  apiName: 'ChainOfCustodyRecord',
+  apiName: 'Isic3822CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'custodyRecordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ChainOfCustodyRecord',
+    rid: 'ri.Isic3822CrosswalkEdge',
   },
-} satisfies ChainOfCustodyRecord & { internalDoNotUseMetadata: { rid: string } } as ChainOfCustodyRecord;
+} satisfies Isic3822CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3822CrosswalkEdge;

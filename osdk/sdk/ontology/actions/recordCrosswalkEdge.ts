@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace commitManifestReceipt {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    crossBorderFlag: {
-      displayName: 'CrossBorderFlag';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,41 +47,41 @@ export namespace commitManifestReceipt {
       nullable: false;
       type: 'string';
     };
-    generatorEpaId: {
-      displayName: 'GeneratorEpaId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    generatorName: {
-      displayName: 'GeneratorName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    manifestId: {
-      displayName: 'ManifestId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    manifestStatus: {
-      displayName: 'ManifestStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    shipmentWeightKg: {
-      displayName: 'ShipmentWeightKg';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,111 +95,108 @@ export namespace commitManifestReceipt {
       nullable: false;
       type: 'string';
     };
-    wasteCode: {
-      displayName: 'WasteCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Records that a hazardous-waste shipment has been received at a treatment facility, gated by chain-of-custody completeness and permit-scope validation.
+   * Record a verified crosswalk edge from ISIC-3822.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly crossBorderFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatorEpaId: ActionParam.PrimitiveType<'string'>;
-
-    readonly generatorName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly manifestId: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly manifestStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shipmentWeightKg?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wasteCode: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records that a hazardous-waste shipment has been received at a treatment facility, gated by chain-of-custody completeness and permit-scope validation.
+     * Record a verified crosswalk edge from ISIC-3822.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: commitManifestReceipt.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<commitManifestReceipt.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records that a hazardous-waste shipment has been received at a treatment facility, gated by chain-of-custody completeness and permit-scope validation.
+ * Record a verified crosswalk edge from ISIC-3822.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [crossBorderFlag]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} generatorEpaId
- * @param {ActionParam.PrimitiveType<"string">} generatorName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} manifestId
- * @param {ActionParam.PrimitiveType<"string">} [manifestStatus]
- * @param {ActionParam.PrimitiveType<"double">} [shipmentWeightKg]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} wasteCode
  */
-export interface commitManifestReceipt extends ActionDefinition<commitManifestReceipt.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'commitManifestReceipt';
-    description: 'Records that a hazardous-waste shipment has been received at a treatment facility, gated by chain-of-custody completeness and permit-scope validation.';
-    displayName: 'Commit Manifest Receipt';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-3822.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      WasteShipmentManifest: {
+      Isic3822CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: commitManifestReceipt.ParamsDefinition;
-    rid: 'ri.action.commit-manifest-receipt';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'commit-manifest-receipt';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: commitManifestReceipt.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'commitManifestReceipt';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'commit-manifest-receipt';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const commitManifestReceipt: commitManifestReceipt = {
-  apiName: 'commitManifestReceipt',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'commit-manifest-receipt',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

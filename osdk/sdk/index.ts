@@ -1,23 +1,16 @@
-export {
-  authorizeTreatmentMethod,
-  commitManifestReceipt,
-  escalateGovernorViolation,
-  flagCustodyDispute,
-  renewFacilityPermit,
-  submitBaselNotification,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ChainOfCustodyRecord,
-  GovernorCheckResult,
-  TransboundaryMovement,
-  TreatmentFacility,
-  TreatmentMethod,
-  WasteShipmentManifest,
+  RepositoryAnchor,
+  Isic3822ConceptNode,
+  Isic3822CrosswalkEdge,
+  Isic3822Receipt,
+  Isic3822SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

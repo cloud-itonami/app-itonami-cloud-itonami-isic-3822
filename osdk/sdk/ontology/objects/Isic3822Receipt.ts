@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasteShipmentManifest } from './WasteShipmentManifest.js';
+import type { Isic3822SchemeEntry } from './Isic3822SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorCheckResult {
+export namespace Isic3822Receipt {
   export type PropertyKeys =
-    | 'checkResultId'
-    | 'checkType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evaluationTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manifestId'
-    | 'passed'
-    | 'severity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'violatedRules';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly manifest: $SingleLinkAccessor<WasteShipmentManifest>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3822SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckResultId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkResultId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CheckType'
-     */
-    readonly checkType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace GovernorCheckResult {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluationTimestamp'
-     */
-    readonly evaluationTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,21 +70,39 @@ export namespace GovernorCheckResult {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'ReceiptId'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace GovernorCheckResult {
     /**
      *   property status: active
      *
-     *   display name: 'ViolatedRules'
+     *   display name: 'VerifiedAt'
      */
-    readonly violatedRules: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorCheckResult, GovernorCheckResult.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3822Receipt, Isic3822Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorCheckResult.Props = keyof GovernorCheckResult.Props,
-  > = $Osdk.Instance<GovernorCheckResult, OPTIONS, K>;
+    K extends keyof Isic3822Receipt.Props = keyof Isic3822Receipt.Props,
+  > = $Osdk.Instance<Isic3822Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorCheckResult.Props = keyof GovernorCheckResult.Props,
+    K extends keyof Isic3822Receipt.Props = keyof Isic3822Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorCheckResult extends $ObjectTypeDefinition {
+export interface Isic3822Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorCheckResult';
-  primaryKeyApiName: 'checkResultId';
+  apiName: 'Isic3822Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorCheckResult.ObjectSet;
-    props: GovernorCheckResult.Props;
-    linksType: GovernorCheckResult.Links;
-    strictProps: GovernorCheckResult.StrictProps;
-    requiredProps: 'checkResultId';
-    apiName: 'GovernorCheckResult';
-    description: 'The outcome of an automated policy-governor evaluation against a manifest or custody event, recording pass/fail status and any violated policy rules.';
-    displayName: 'Governor Check Result';
+    objectSet: Isic3822Receipt.ObjectSet;
+    props: Isic3822Receipt.Props;
+    linksType: Isic3822Receipt.Links;
+    strictProps: Isic3822Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3822Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3822.';
+    displayName: 'ISIC-3822 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface GovernorCheckResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifest: $ObjectMetadata.Link<WasteShipmentManifest, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3822SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkResultId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckResultId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkResultId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CheckType'
-       */
-      checkType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface GovernorCheckResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluationTimestamp'
-       */
-      evaluationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,21 +205,39 @@ export interface GovernorCheckResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'ReceiptId'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RepositoryAnchorId'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface GovernorCheckResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViolatedRules'
+       *   display name: 'VerifiedAt'
        */
-      violatedRules: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorCheckResult';
+    rid: 'ri.Isic3822Receipt';
     status: 'ACTIVE';
-    titleProperty: 'checkResultId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorCheckResult = {
+export const Isic3822Receipt = {
   type: 'object',
-  apiName: 'GovernorCheckResult',
+  apiName: 'Isic3822Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkResultId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorCheckResult',
+    rid: 'ri.Isic3822Receipt',
   },
-} satisfies GovernorCheckResult & { internalDoNotUseMetadata: { rid: string } } as GovernorCheckResult;
+} satisfies Isic3822Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3822Receipt;
